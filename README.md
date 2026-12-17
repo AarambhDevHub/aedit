@@ -1,10 +1,26 @@
 # Aarambh Edit (`aedit`)
 
+[![Rust](https://img.shields.io/badge/rust-1.88%2B-orange.svg)](https://www.rust-lang.org)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](#license)
+[![YouTube Course](https://img.shields.io/badge/YouTube-Watch%20the%20course-red.svg)](https://youtu.be/0v3XT02FPfc)
+
 A VS Code-style code editor that lives in your terminal. Explorer, tabs, syntax highlighting, fuzzy file search, find and replace, mouse support, and a **real embedded terminal**, all in one Rust binary built with [Ratatui](https://ratatui.rs).
 
-Built on camera for the Aarambh Dev Hub YouTube channel.
+Built on camera for the Aarambh Dev Hub YouTube channel — [watch the full course](https://youtu.be/0v3XT02FPfc).
 
-> Screenshot / GIF: add `docs/demo.gif` here after recording.
+> Demo GIF coming soon.
+
+## Table of Contents
+
+- [Features](#features)
+- [Install and run](#install-and-run)
+- [Keybindings](#keybindings)
+- [Configuration](#configuration)
+- [Architecture in one minute](#architecture-in-one-minute)
+- [Versions](#versions)
+- [Tests](#tests)
+- [Community and Support](#community-and-support)
+- [License](#license)
 
 ## Features
 
@@ -37,7 +53,7 @@ Requires Rust 1.88 or newer (edition 2024). Tested on Linux; macOS and Windows s
 | --- | --- |
 | `Ctrl+P` | Go to file |
 | `Ctrl+Shift+P` / `F1` | Command palette |
-| `Ctrl+S` | Save |
+| `Ctrl+S` / `Ctrl+Shift+S` | Save / Save all |
 | `Ctrl+W` | Close tab |
 | `Ctrl+Tab`, `Ctrl+PgDn`, `Alt+Right` | Next tab |
 | `Ctrl+Shift+Tab`, `Ctrl+PgUp`, `Alt+Left` | Previous tab |
@@ -49,7 +65,7 @@ Requires Rust 1.88 or newer (edition 2024). Tested on Linux; macOS and Windows s
 | `F3` / `Shift+F3` | Next / previous match |
 | `Alt+C`, `Alt+A` (in find box) | Case sensitive, replace all |
 | `Ctrl+G` | Go to line |
-| `Ctrl+Z`, `Ctrl+Y` | Undo, redo |
+| `Ctrl+Z`, `Ctrl+Y`, `Ctrl+Shift+Z` | Undo, redo |
 | `Ctrl+C` / `Ctrl+X` / `Ctrl+V` / `Ctrl+A` | Copy, cut, paste, select all |
 | `Alt+[` / `Alt+]` | Narrow / widen explorer |
 | `Alt+-` / `Alt+=` | Shorter / taller terminal |
@@ -79,6 +95,16 @@ Logs go to `aedit.log` in the same app directory.
 
 One `App` owns all state. One channel carries every event (keys, mouse, paste, resize, ticks, pty output, file changes). `handle_event` is the only function that changes state, and the screen is redrawn only when something visible changed. See `src/app/` for the loop, `src/editor/` for the text engine, `src/terminal/` for the pty, `src/ui/` for drawing.
 
+```
+src/
+├── app/        state, event dispatch, keys, mouse, actions, overlays
+├── editor/     rope buffer, cursor, undo/redo, document, search, highlight, view
+├── explorer/   file tree (gitignore-aware) and file operations
+├── terminal/   pty session and key encoding
+├── ui/         drawing for every panel and pop-up
+└── ...         config, keymap, theme, cli, watcher, clipboard, input
+```
+
 ## Versions
 
 Last verified: 2026-12-04
@@ -104,9 +130,16 @@ cargo test                                  # 183 tests: unit + whole-app (TestB
 cargo clippy --all-targets -- -D warnings
 ```
 
-## Support
+## Community and Support
 
-If this helped you, you can support the channel through the donation links on the Aarambh Dev Hub YouTube and GitHub pages. Questions and ideas are welcome in the Aarambh Dev Hub Discord.
+- 🎬 Full video course: [https://youtu.be/0v3XT02FPfc](https://youtu.be/0v3XT02FPfc)
+- 🐙 GitHub: [https://github.com/AarambhDevHub](https://github.com/AarambhDevHub)
+- 💬 Discord: [https://discord.gg/HDth6PfCnp](https://discord.gg/HDth6PfCnp)
+- 💼 LinkedIn: [https://www.linkedin.com/in/darshan-vichhi-rust-developer/](https://www.linkedin.com/in/darshan-vichhi-rust-developer/)
+- ☕ Support: [https://buymeacoffee.com/aarambhdevhub](https://buymeacoffee.com/aarambhdevhub)
+- 💳 Donate with Razorpay: [https://razorpay.me/@aarambhdevhub](https://razorpay.me/@aarambhdevhub)
+
+If this helped you, you can support the channel through the links above. Questions and ideas are welcome in the Aarambh Dev Hub Discord.
 
 ## License
 
